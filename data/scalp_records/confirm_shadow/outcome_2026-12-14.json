@@ -1,0 +1,46 @@
+{
+  "signal_date": "2026-12-14",
+  "same_close": {
+    "date": "2026-12-14",
+    "baseline": {
+      "signals": 3,
+      "observed": 3,
+      "win_rate_pct": 33.33,
+      "average_return_pct": -1.2651,
+      "stocks": [
+        {
+          "code": "601595",
+          "name": "上海电影",
+          "push_price": 32.21,
+          "return_pct": -5.0916
+        },
+        {
+          "code": "603991",
+          "name": "领先股份",
+          "push_price": 135.0,
+          "return_pct": -3.1481
+        },
+        {
+          "code": "002086",
+          "name": "东方海洋",
+          "push_price": 6.3,
+          "return_pct": 4.4444
+        }
+      ]
+    },
+    "shadow": {
+      "signals": 1,
+      "observed": 1,
+      "win_rate_pct": 100.0,
+      "average_return_pct": 0.9606,
+      "stocks": [
+        {
+          "code": "002735",
+          "name": "王子新材",
+          "push_price": 10.41,
+          "return_pct": 0.9606
+        }
+      ]
+    }
+  }
+}
