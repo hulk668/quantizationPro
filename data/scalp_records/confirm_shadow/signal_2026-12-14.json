@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-14",
+  "snapshot_time": "09:40:49",
+  "minute_cutoff": "09:40",
+  "official_push": [
+    {
+      "code": "601595",
+      "name": "上海电影",
+      "push_price": 32.21
+    },
+    {
+      "code": "603991",
+      "name": "领先股份",
+      "push_price": 135.0
+    },
+    {
+      "code": "002086",
+      "name": "东方海洋",
+      "push_price": 6.3
+    }
+  ],
+  "baseline": [
+    {
+      "code": "601595",
+      "name": "上海电影",
+      "push_price": 32.21
+    },
+    {
+      "code": "603991",
+      "name": "领先股份",
+      "push_price": 135.0
+    },
+    {
+      "code": "002086",
+      "name": "东方海洋",
+      "push_price": 6.3
+    }
+  ],
+  "shadow": [
+    {
+      "code": "002735",
+      "name": "王子新材",
+      "push_price": 10.41
+    }
+  ],
+  "checked": [
+    {
+      "code": "601595",
+      "name": "上海电影",
+      "push_price": 32.21,
+      "passed": false
+    },
+    {
+      "code": "603991",
+      "name": "领先股份",
+      "push_price": 135.0,
+      "passed": false
+    },
+    {
+      "code": "002086",
+      "name": "东方海洋",
+      "push_price": 6.3,
+      "passed": false
+    },
+    {
+      "code": "603901",
+      "name": "永创智能",
+      "push_price": 10.98,
+      "passed": false
+    },
+    {
+      "code": "002735",
+      "name": "王子新材",
+      "push_price": 10.41,
+      "passed": true
+    },
+    {
+      "code": "605366",
+      "name": "宏柏新材",
+      "push_price": 8.12,
+      "passed": false
+    },
+    {
+      "code": "000837",
+      "name": "秦川机床",
+      "push_price": 10.22,
+      "passed": false
+    },
+    {
+      "code": "003019",
+      "name": "宸展光电",
+      "push_price": 24.96,
+      "passed": false
+    },
+    {
+      "code": "603286",
+      "name": "日盈电子",
+      "push_price": 56.44,
+      "passed": false
+    }
+  ],
+  "removed": [
+    "601595",
+    "603991",
+    "002086"
+  ],
+  "added": [
+    "002735"
+  ],
+  "missing_minute_data": []
+}
