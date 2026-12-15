@@ -42,5 +42,91 @@
         }
       ]
     }
+  },
+  "next_open": {
+    "date": "2026-12-15",
+    "baseline": {
+      "signals": 3,
+      "observed": 3,
+      "win_rate_pct": 33.33,
+      "average_return_pct": -0.8154,
+      "stocks": [
+        {
+          "code": "601595",
+          "name": "上海电影",
+          "push_price": 32.21,
+          "return_pct": -5.0916
+        },
+        {
+          "code": "603991",
+          "name": "领先股份",
+          "push_price": 135.0,
+          "return_pct": -3.7037
+        },
+        {
+          "code": "002086",
+          "name": "东方海洋",
+          "push_price": 6.3,
+          "return_pct": 6.3492
+        }
+      ]
+    },
+    "shadow": {
+      "signals": 1,
+      "observed": 1,
+      "win_rate_pct": 100.0,
+      "average_return_pct": 0.6724,
+      "stocks": [
+        {
+          "code": "002735",
+          "name": "王子新材",
+          "push_price": 10.41,
+          "return_pct": 0.6724
+        }
+      ]
+    }
+  },
+  "next_close": {
+    "date": "2026-12-15",
+    "baseline": {
+      "signals": 3,
+      "observed": 3,
+      "win_rate_pct": 66.67,
+      "average_return_pct": 0.405,
+      "stocks": [
+        {
+          "code": "601595",
+          "name": "上海电影",
+          "push_price": 32.21,
+          "return_pct": -5.5573
+        },
+        {
+          "code": "603991",
+          "name": "领先股份",
+          "push_price": 135.0,
+          "return_pct": 0.7407
+        },
+        {
+          "code": "002086",
+          "name": "东方海洋",
+          "push_price": 6.3,
+          "return_pct": 6.0317
+        }
+      ]
+    },
+    "shadow": {
+      "signals": 1,
+      "observed": 1,
+      "win_rate_pct": 0.0,
+      "average_return_pct": -2.1134,
+      "stocks": [
+        {
+          "code": "002735",
+          "name": "王子新材",
+          "push_price": 10.41,
+          "return_pct": -2.1134
+        }
+      ]
+    }
   }
 }
