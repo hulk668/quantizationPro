@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-16",
+  "snapshot_time": "09:40:45",
+  "minute_cutoff": "09:40",
+  "official_push": [
+    {
+      "code": "603666",
+      "name": "亿嘉和",
+      "push_price": 33.15
+    },
+    {
+      "code": "603068",
+      "name": "博通集成",
+      "push_price": 33.14
+    },
+    {
+      "code": "603040",
+      "name": "新坐标",
+      "push_price": 49.74
+    }
+  ],
+  "baseline": [],
+  "shadow": [],
+  "checked": [],
+  "removed": [],
+  "added": [],
+  "missing_minute_data": []
+}
