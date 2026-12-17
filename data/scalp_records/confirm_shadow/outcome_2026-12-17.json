@@ -1,0 +1,39 @@
+{
+  "signal_date": "2026-12-17",
+  "same_close": {
+    "date": "2026-12-17",
+    "baseline": {
+      "signals": 3,
+      "observed": 3,
+      "win_rate_pct": 66.67,
+      "average_return_pct": 0.4761,
+      "stocks": [
+        {
+          "code": "600345",
+          "name": "长江通信",
+          "push_price": 35.87,
+          "return_pct": 0.5018
+        },
+        {
+          "code": "603051",
+          "name": "鹿山新材",
+          "push_price": 31.49,
+          "return_pct": 2.6993
+        },
+        {
+          "code": "603270",
+          "name": "金帝股份",
+          "push_price": 33.28,
+          "return_pct": -1.7728
+        }
+      ]
+    },
+    "shadow": {
+      "signals": 0,
+      "observed": 0,
+      "win_rate_pct": null,
+      "average_return_pct": null,
+      "stocks": []
+    }
+  }
+}
