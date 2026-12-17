@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-17",
+  "snapshot_time": "09:40:53",
+  "minute_cutoff": "09:40",
+  "official_push": [
+    {
+      "code": "600345",
+      "name": "长江通信",
+      "push_price": 35.87
+    },
+    {
+      "code": "603051",
+      "name": "鹿山新材",
+      "push_price": 31.49
+    },
+    {
+      "code": "603270",
+      "name": "金帝股份",
+      "push_price": 33.28
+    }
+  ],
+  "baseline": [
+    {
+      "code": "600345",
+      "name": "长江通信",
+      "push_price": 35.87
+    },
+    {
+      "code": "603051",
+      "name": "鹿山新材",
+      "push_price": 31.49
+    },
+    {
+      "code": "603270",
+      "name": "金帝股份",
+      "push_price": 33.28
+    }
+  ],
+  "shadow": [],
+  "checked": [
+    {
+      "code": "600345",
+      "name": "长江通信",
+      "push_price": 35.87,
+      "passed": false
+    },
+    {
+      "code": "603051",
+      "name": "鹿山新材",
+      "push_price": 31.49,
+      "passed": false
+    },
+    {
+      "code": "603270",
+      "name": "金帝股份",
+      "push_price": 33.28,
+      "passed": false
+    },
+    {
+      "code": "603068",
+      "name": "博通集成",
+      "push_price": 33.99,
+      "passed": false
+    },
+    {
+      "code": "001389",
+      "name": "广合科技",
+      "push_price": 90.94,
+      "passed": false
+    },
+    {
+      "code": "603666",
+      "name": "亿嘉和",
+      "push_price": 33.75,
+      "passed": false
+    },
+    {
+      "code": "002861",
+      "name": "瀛通通讯",
+      "push_price": 12.16,
+      "passed": false
+    },
+    {
+      "code": "605288",
+      "name": "凯迪股份",
+      "push_price": 65.79,
+      "passed": false
+    },
+    {
+      "code": "002872",
+      "name": "天圣制药",
+      "push_price": 7.01,
+      "passed": false
+    }
+  ],
+  "removed": [
+    "600345",
+    "603051",
+    "603270"
+  ],
+  "added": [],
+  "missing_minute_data": []
+}
