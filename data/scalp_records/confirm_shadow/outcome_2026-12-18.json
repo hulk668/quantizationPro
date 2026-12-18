@@ -1,0 +1,46 @@
+{
+  "signal_date": "2026-12-18",
+  "same_close": {
+    "date": "2026-12-18",
+    "baseline": {
+      "signals": 3,
+      "observed": 3,
+      "win_rate_pct": 66.67,
+      "average_return_pct": -1.0232,
+      "stocks": [
+        {
+          "code": "000566",
+          "name": "海南海药",
+          "push_price": 3.75,
+          "return_pct": 0.8
+        },
+        {
+          "code": "002320",
+          "name": "海峡股份",
+          "push_price": 5.6,
+          "return_pct": 1.6071
+        },
+        {
+          "code": "002903",
+          "name": "宇环数控",
+          "push_price": 20.45,
+          "return_pct": -5.4768
+        }
+      ]
+    },
+    "shadow": {
+      "signals": 1,
+      "observed": 1,
+      "win_rate_pct": 0.0,
+      "average_return_pct": -5.4768,
+      "stocks": [
+        {
+          "code": "002903",
+          "name": "宇环数控",
+          "push_price": 20.45,
+          "return_pct": -5.4768
+        }
+      ]
+    }
+  }
+}
