@@ -92,19 +92,16 @@ def get_news(count=10):
     return lines
 
 
-def send_feishu(msg):
-    """发送飞书消息"""
-    default_webhook = "https://open.feishu.cn/open-apis/bot/v2/hook/186dde11-c61e-47bf-aa54-18514c9dbecb"
-    webhook = os.environ.get("FEISHU_WEBHOOK", "") or default_webhook
+def send_dingtalk(msg):
+    """发送钉钉消息"""
+    from utils.dingtalk_notifier import DingTalkNotifier
+    from utils.notify_config import load_dingtalk_config
+
+    webhook, secret = load_dingtalk_config()
     if not webhook:
-        print("FEISHU_WEBHOOK 未设置")
+        print("DINGTALK_WEBHOOK 未设置")
         return False
-    resp = requests.post(
-        webhook,
-        json={"msg_type": "text", "content": {"text": msg}},
-        timeout=10,
-    )
-    return resp.json().get("code") == 0
+    return DingTalkNotifier(webhook, secret).send_text(msg)
 
 
 def main():
@@ -145,7 +142,7 @@ def main():
 
     # 发送
     msg = "\n".join(lines)
-    if send_feishu(msg):
+    if send_dingtalk(msg):
         print(f"✅ 晚间新闻推送成功 ({now.strftime('%H:%M:%S')})")
     else:
         print("❌ 推送失败")

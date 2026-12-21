@@ -1,80 +1,10 @@
-"""飞书机器人通知"""
-import json
-import logging
-import requests
+"""兼容旧代码的导入路径：飞书推送已切换为钉钉推送。
 
-logger = logging.getLogger(__name__)
+新代码请直接使用 utils.dingtalk_notifier.DingTalkNotifier。
+"""
+from utils.dingtalk_notifier import DingTalkNotifier
 
+# 旧名称保留为别名，任何历史调用都会实际走钉钉机器人
+FeishuNotifier = DingTalkNotifier
 
-class FeishuNotifier:
-    def __init__(self, webhook_url: str = ""):
-        self.webhook_url = webhook_url
-
-    def send_text(self, text: str) -> bool:
-        if not self.webhook_url:
-            logger.warning("飞书 webhook_url 未配置")
-            return False
-        payload = {"msg_type": "text", "content": {"text": text}}
-        try:
-            resp = requests.post(self.webhook_url, json=payload, timeout=10)
-            result = resp.json()
-            if result.get("code") == 0:
-                logger.info("飞书推送成功")
-                return True
-            logger.error("飞书推送失败: %s", result)
-            return False
-        except Exception as e:
-            logger.error("飞书推送异常: %s", e)
-            return False
-
-    def send_post(self, title: str, content_lines: list) -> bool:
-        if not self.webhook_url:
-            logger.warning("飞书 webhook_url 未配置")
-            return False
-        post_content = []
-        for line in content_lines:
-            post_content.append([{"tag": "text", "text": line}])
-        payload = {
-            "msg_type": "post",
-            "content": {
-                "post": {
-                    "zh_cn": {
-                        "title": title,
-                        "content": post_content
-                    }
-                }
-            }
-        }
-        try:
-            resp = requests.post(self.webhook_url, json=payload, timeout=10)
-            result = resp.json()
-            if result.get("code") == 0:
-                logger.info("飞书推送成功")
-                return True
-            logger.error("飞书推送失败: %s", result)
-            return False
-        except Exception as e:
-            logger.error("飞书推送异常: %s", e)
-            return False
-
-    def send_card(self, card_json: dict) -> bool:
-        """发送飞书交互式卡片"""
-        if not self.webhook_url:
-            logger.warning("飞书 webhook_url 未配置")
-            return False
-        payload = {
-            "msg_type": "interactive",
-            "card": card_json
-        }
-        try:
-            resp = requests.post(self.webhook_url, json=payload, timeout=10)
-            result = resp.json()
-            if result.get("code") == 0:
-                logger.info("飞书卡片推送成功")
-                return True
-            logger.error("飞书卡片推送失败: %s", result)
-            return False
-        except Exception as e:
-            logger.error("飞书卡片推送异常: %s", e)
-            return False
-
+__all__ = ["FeishuNotifier", "DingTalkNotifier"]

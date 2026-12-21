@@ -12,12 +12,12 @@ def test_scalp_push_afternoon_demo(tmp_path, monkeypatch):
     import scalp_account_manager
     import scalp_daily_review
     import scalp_trade_db
-    from utils.feishu_notifier import FeishuNotifier
+    from utils.dingtalk_notifier import DingTalkNotifier
 
     monkeypatch.setattr(scalp_account_manager, "ACCOUNT_FILE", str(tmp_path / "scalp_account.json"))
     monkeypatch.setattr(scalp_daily_review, "REVIEW_CACHE_DIR", str(tmp_path / "scalp_records"))
     monkeypatch.setattr(scalp_trade_db, "DB_PATH", str(tmp_path / "scalp_trading.db"))
-    monkeypatch.setattr(FeishuNotifier, "send_card", lambda self, card: True)
+    monkeypatch.setattr(DingTalkNotifier, "send_card", lambda self, card: True)
 
     from scalp_push import STAGE_TIME_WINDOWS, STAGE_NAME_MAP
     assert "afternoon" in STAGE_NAME_MAP

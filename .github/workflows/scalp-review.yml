@@ -29,7 +29,8 @@ jobs:
       - run: pip install requests pyyaml
       - name: Run daily scalp review push
         env:
-          FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
+          DINGTALK_WEBHOOK: ${{ secrets.DINGTALK_WEBHOOK }}
+          DINGTALK_SECRET: ${{ secrets.DINGTALK_SECRET }}
         run: python scalp_review_push.py
       - name: Commit and push review report
         run: |

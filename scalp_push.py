@@ -7,11 +7,11 @@
 - 09:50:00 换手大龙回封 (`stage="settle"`): 充分换手真龙回封确认收官
 - 14:30:00 尾盘观察 (`stage="afternoon"`): 尾盘备用观察（配额为0，仅盯盘不买）
 """
-import os
 import sys
 import argparse
 from datetime import datetime
-from utils.feishu_notifier import FeishuNotifier
+from utils.dingtalk_notifier import DingTalkNotifier
+from utils.notify_config import load_dingtalk_config
 from scalp_decision_engine import (
     analyze_scalp_market_v2, build_scalp_feishu_card_v2, get_stage_pushed_stocks
 )
@@ -21,28 +21,9 @@ from scalp_account_manager import (
 )
 from utils.trade_date_utils import is_trading_day
 
-DEFAULT_WEBHOOK = "https://open.feishu.cn/open-apis/bot/v2/hook/186dde11-c61e-47bf-aa54-18514c9dbecb"
-
-
-def get_feishu_webhook():
-    """获取飞书 Webhook 地址"""
-    webhook = os.environ.get("FEISHU_WEBHOOK")
-    if webhook:
-        return webhook
-
-    try:
-        import yaml
-        config_path = "config/config.yaml"
-        if os.path.exists(config_path):
-            with open(config_path, "r", encoding="utf-8") as f:
-                cfg = yaml.safe_load(f) or {}
-            webhook = cfg.get("feishu", {}).get("webhook_url")
-            if webhook:
-                return webhook
-    except Exception:
-        pass
-
-    return DEFAULT_WEBHOOK
+def get_dingtalk_config():
+    """获取钉钉 Webhook 地址与加签密钥"""
+    return load_dingtalk_config()
 
 
 STAGE_NAME_MAP = {
@@ -86,8 +67,8 @@ def run_scalp_push(stage="auction", is_demo=False, force=False, dry_run=False):
                 print(f"⏰ [时间窗口拦截] 当前时间 {cur_hm} 不在阶段【{stage_label}】允许的时间窗口 ({start_t} ~ {end_t}) 内，跳过执行以防污染记录。")
                 return True
 
-    webhook_url = get_feishu_webhook()
-    notifier = FeishuNotifier(webhook_url)
+    webhook_url, webhook_secret = get_dingtalk_config()
+    notifier = DingTalkNotifier(webhook_url, webhook_secret)
 
     print(f"  📊 正在运行 V2 量化多因子与多战法计算引擎 (阶段: {stage})...")
     res = analyze_scalp_market_v2(stage=stage, is_demo=is_demo)
@@ -134,7 +115,7 @@ def run_scalp_push(stage="auction", is_demo=False, force=False, dry_run=False):
     except Exception as e:
         print(f"  ⚠️ 保存推送记录异常: {e}")
 
-    # ── 3. 构建飞书交互式卡片 ──
+    # ── 3. 构建推送卡片（飞书卡片结构，由通知器转换为钉钉 markdown） ──
     card_json = build_scalp_feishu_card_v2(
         res,
         stage=stage,
@@ -144,7 +125,7 @@ def run_scalp_push(stage="auction", is_demo=False, force=False, dry_run=False):
         account_data=account
     )
 
-    # 发送推送，并在 finally 中执行 09:40 旁路影子记录（不阻塞飞书推送）
+    # 发送推送，并在 finally 中执行 09:40 旁路影子记录（不阻塞钉钉推送）
     try:
         return _send_stage_push(
             notifier, card_json, stage_label, today_str, res, account, pushed_stocks, sell_actions
@@ -159,10 +140,10 @@ def run_scalp_push(stage="auction", is_demo=False, force=False, dry_run=False):
 
 
 def _send_stage_push(notifier, card_json, stage_label, today_str, res, account, pushed_stocks, sell_actions):
-    print("  📤 正在向飞书推送卡片...")
+    print("  📤 正在向钉钉推送卡片...")
     success = notifier.send_card(card_json)
     if success:
-        print("  🎉 飞书卡片推送成功！")
+        print("  🎉 钉钉卡片推送成功！")
         return True
     else:
         print("  ⚠️ 卡片推送失败，尝试降级文本推送...")
@@ -189,7 +170,7 @@ def _send_stage_push(notifier, card_json, stage_label, today_str, res, account, 
 
 
 def main():
-    parser = argparse.ArgumentParser(description="短线决策台飞书自动推送脚本")
+    parser = argparse.ArgumentParser(description="短线决策台钉钉自动推送脚本")
     parser.add_argument("--stage", choices=["auction", "instant", "confirm", "settle", "afternoon"], default="auction",
                         help="推送阶段: auction(09:25:30 竞价首板), instant(09:31:00 极速秒板), confirm(09:40:00 弱转强反包), settle(09:50:00 换手大龙回封), afternoon(14:30 尾盘备用观察)")
     parser.add_argument("--demo", action="store_true", help="使用演示模拟数据运行（非交易日测试）")

@@ -11,13 +11,8 @@ data_dir: data
 # 2. 复制 webhook URL 和加签密钥
 # 3. 填入下方（去掉引号内的占位符）
 dingtalk:
-  webhook_url: "https://oapi.dingtalk.com/robot/send?access_token=YOUR_TOKEN_HERE"
-  secret: "YOUR_SECRET_HERE"
-
-# 飞书机器人配置
-# 在飞书群中添加自定义机器人，复制 webhook URL
-feishu:
-  webhook_url: "https://open.feishu.cn/open-apis/bot/v2/hook/186dde11-c61e-47bf-aa54-18514c9dbecb"
+  webhook_url: "https://oapi.dingtalk.com/robot/send?access_token=7ed61125175f5e20b3af345f70576209231cf74af701a40002ed091c8c2013e0"
+  secret: "SEC5bc9327cee68c68ce00f6277d42a14d916bddafe73bc070ddfa995c01ce1fb52"
 
 # 定时任务配置
 schedule:

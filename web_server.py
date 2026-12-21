@@ -1349,16 +1349,12 @@ def run_selection():
                 # 匹配失败时返回原始结果
                 pass
         
-        # 飞书推送选股结果
+        # 钉钉推送选股结果
         try:
-            from utils.feishu_notifier import FeishuNotifier
-            import yaml as _yaml
-            with open('config/config.yaml', 'r', encoding='utf-8') as _f:
-                _cfg = _yaml.safe_load(_f)
-            _feishu_cfg = _cfg.get('feishu', {}) if _cfg else {}
-            _default_webhook = "https://open.feishu.cn/open-apis/bot/v2/hook/186dde11-c61e-47bf-aa54-18514c9dbecb"
-            _webhook_url = os.environ.get('FEISHU_WEBHOOK') or _feishu_cfg.get('webhook_url', '') or _default_webhook
-            _notifier = FeishuNotifier(_webhook_url)
+            from utils.dingtalk_notifier import DingTalkNotifier
+            from utils.notify_config import load_dingtalk_config
+            _webhook_url, _webhook_secret = load_dingtalk_config()
+            _notifier = DingTalkNotifier(_webhook_url, _webhook_secret)
             _lines = [f"📊 缅A每日推送 ({dt.now().strftime('%Y-%m-%d %H:%M:%S')})", ""]
             _total = 0
             _all_stocks = []

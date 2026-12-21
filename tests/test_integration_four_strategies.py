@@ -19,7 +19,7 @@ from strategy_four_pillars import load_observation_pools
 def test_e2e_full_day_four_strategies_pipeline(tmp_path, monkeypatch):
     """测试完整交易日5时段推送 + 收盘复盘全流程"""
     monkeypatch.chdir(tmp_path)
-    monkeypatch.setattr("utils.feishu_notifier.FeishuNotifier.send_card", lambda self, card: True)
+    monkeypatch.setattr("utils.dingtalk_notifier.DingTalkNotifier.send_card", lambda self, card: True)
     stages = ["auction", "instant", "confirm", "settle", "afternoon"]
 
     # 1. 模拟全天5时段推送

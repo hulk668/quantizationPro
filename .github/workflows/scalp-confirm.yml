@@ -37,7 +37,8 @@ jobs:
       - run: pip install requests pyyaml
       - name: Run scalp confirm push
         env:
-          FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
+          DINGTALK_WEBHOOK: ${{ secrets.DINGTALK_WEBHOOK }}
+          DINGTALK_SECRET: ${{ secrets.DINGTALK_SECRET }}
         run: |
           if [ "${{ inputs.demo }}" = "true" ]; then
             echo "🚀 运行演示测试模式 (--demo)"

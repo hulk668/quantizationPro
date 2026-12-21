@@ -12,7 +12,7 @@ A股量化选股 + 每日自动推送系统，通过 GitHub Actions 实现全自
 - **新增/去除对比**：每日对比上个交易日选股变化
 - **买入建议分析**：基于技术指标（均线/RSI/MACD）给每只股票评分
 - **交易日判断**：自动识别A股交易日，非交易日跳过
-- **飞书推送**：选股结果 + 分析报告自动发送到飞书群
+- **钉钉推送**：选股结果 + 分析报告自动发送到钉钉群（支持加签）
 
 ## 15种选股策略
 
@@ -59,12 +59,14 @@ A股量化选股 + 每日自动推送系统，通过 GitHub Actions 实现全自
 
 点击右上角 Fork 按钮，将仓库复制到你的 GitHub 账号下。
 
-### 2. 配置飞书 Webhook
+### 2. 配置钉钉机器人
 
-1. 在飞书群中添加自定义机器人
-2. 复制 Webhook URL
+1. 在钉钉群中添加自定义机器人，安全设置选择「加签」
+2. 复制 Webhook URL 和加签密钥（SEC 开头）
 3. 进入仓库 → Settings → Secrets and variables → Actions
-4. 新建 Secret：`FEISHU_WEBHOOK`，值为你的 Webhook URL
+4. 新建 Secret：`DINGTALK_WEBHOOK`（Webhook URL）和 `DINGTALK_SECRET`（加签密钥）
+
+> 本地运行可在 `config/config.yaml` 的 `dingtalk` 段填写；环境变量优先级更高。
 
 ### 3. 启用 Actions
 
@@ -79,9 +81,10 @@ A股量化选股 + 每日自动推送系统，通过 GitHub Actions 实现全自
 ### config/config.yaml
 
 ```yaml
-# 飞书机器人配置
-feishu:
-  webhook_url: "https://open.feishu.cn/open-apis/bot/v2/hook/xxxxx"
+# 钉钉机器人配置
+dingtalk:
+  webhook_url: "https://oapi.dingtalk.com/robot/send?access_token=xxxxx"
+  secret: "SECxxxxxxxx"
 
 # 数据更新配置
 update:

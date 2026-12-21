@@ -1,36 +1,21 @@
 """
-每日收盘短线复盘飞书推送脚本 (Daily Review Push Entrypoint)
+每日收盘短线复盘钉钉推送脚本 (Daily Review Push Entrypoint)
 用法:
   python scalp_review_push.py         # 15:30 自动收盘复盘推送
   python scalp_review_push.py --demo  # 测试复盘推送
 """
-import os
 import sys
 import argparse
 from datetime import datetime
-from utils.feishu_notifier import FeishuNotifier
+from utils.dingtalk_notifier import DingTalkNotifier
+from utils.notify_config import load_dingtalk_config
 from scalp_daily_review import evaluate_daily_scalp, build_daily_review_card
 from utils.trade_date_utils import is_trading_day
 
-DEFAULT_WEBHOOK = "https://open.feishu.cn/open-apis/bot/v2/hook/186dde11-c61e-47bf-aa54-18514c9dbecb"
 
-
-def get_feishu_webhook():
-    webhook = os.environ.get("FEISHU_WEBHOOK")
-    if webhook:
-        return webhook
-    try:
-        import yaml
-        config_path = "config/config.yaml"
-        if os.path.exists(config_path):
-            with open(config_path, "r", encoding="utf-8") as f:
-                cfg = yaml.safe_load(f) or {}
-            webhook = cfg.get("feishu", {}).get("webhook_url")
-            if webhook:
-                return webhook
-    except Exception:
-        pass
-    return DEFAULT_WEBHOOK
+def get_dingtalk_config():
+    """获取钉钉 Webhook 地址与加签密钥"""
+    return load_dingtalk_config()
 
 
 def run_daily_review_push(is_demo=False, force=False, dry_run=False):
@@ -56,10 +41,10 @@ def run_daily_review_push(is_demo=False, force=False, dry_run=False):
     if dry_run:
         return True
 
-    webhook_url = get_feishu_webhook()
-    notifier = FeishuNotifier(webhook_url)
+    webhook_url, webhook_secret = get_dingtalk_config()
+    notifier = DingTalkNotifier(webhook_url, webhook_secret)
 
-    print("  📤 正在向飞书推送每日复盘卡片...")
+    print("  📤 正在向钉钉推送每日复盘卡片...")
     success = notifier.send_card(card_json)
 
     # 同步日结数据到 SQLite 数据库并导出多 Sheet Excel 报表
@@ -73,7 +58,7 @@ def run_daily_review_push(is_demo=False, force=False, dry_run=False):
         print(f"  ⚠️ 同步数据库与导出 Excel 异常: {e}")
 
     if success:
-        print("  🎉 每日收盘复盘卡片推送成功！")
+        print("  🎉 每日收盘复盘卡片钉钉推送成功！")
         return True
     else:
         print("  ⚠️ 卡片发送失败，尝试发送降级文本...")

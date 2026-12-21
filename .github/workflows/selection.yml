@@ -38,6 +38,7 @@ jobs:
         timeout-minutes: 45
       - name: Run selection and push
         env:
-          FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
+          DINGTALK_WEBHOOK: ${{ secrets.DINGTALK_WEBHOOK }}
+          DINGTALK_SECRET: ${{ secrets.DINGTALK_SECRET }}
         run: python main.py run
         timeout-minutes: 30

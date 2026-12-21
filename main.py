@@ -731,13 +731,12 @@ B1完美图形匹配:
                 # 原有选股流程（不带B1匹配）
                 result = quant.run_full(category=args.category, max_stocks=args.max_stocks)
 
-            # 飞书推送
+            # 钉钉推送
             if result:
-                from utils.feishu_notifier import FeishuNotifier
-                feishu_cfg = quant.config.get('feishu', {})
-                _default_webhook = "https://open.feishu.cn/open-apis/bot/v2/hook/186dde11-c61e-47bf-aa54-18514c9dbecb"
-                webhook_url = os.environ.get('FEISHU_WEBHOOK') or feishu_cfg.get('webhook_url', '') or _default_webhook
-                notifier = FeishuNotifier(webhook_url)
+                from utils.dingtalk_notifier import DingTalkNotifier
+                from utils.notify_config import load_dingtalk_config
+                webhook_url, webhook_secret = load_dingtalk_config()
+                notifier = DingTalkNotifier(webhook_url, webhook_secret)
 
                 # 加载策略中文名称映射
                 display_names = {}
