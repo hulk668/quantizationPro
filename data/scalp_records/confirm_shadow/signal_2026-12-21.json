@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-21",
+  "snapshot_time": "09:40:47",
+  "minute_cutoff": "09:40",
+  "official_push": [
+    {
+      "code": "002104",
+      "name": "恒宝股份",
+      "push_price": 10.43
+    },
+    {
+      "code": "000555",
+      "name": "神州信息",
+      "push_price": 14.0
+    },
+    {
+      "code": "002987",
+      "name": "京北方",
+      "push_price": 11.47
+    }
+  ],
+  "baseline": [],
+  "shadow": [],
+  "checked": [],
+  "removed": [],
+  "added": [],
+  "missing_minute_data": []
+}
