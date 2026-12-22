@@ -1,6 +1,8 @@
 name: 早间新闻
 
 on:
+  schedule:
+    - cron: '0 0 * * *'  # UTC 00:00 = 北京时间 08:00 (每天)
   workflow_dispatch:
 
 

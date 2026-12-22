@@ -1,6 +1,8 @@
 name: 短线决策每日收盘复盘 (15:30)
 
 on:
+  schedule:
+    - cron: '30 7 * * 1-5'  # UTC 07:30 = 北京时间 15:30 (周一至周五)
   workflow_dispatch:
 
 env:
