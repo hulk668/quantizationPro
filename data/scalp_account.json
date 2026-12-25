@@ -1,6 +1,6 @@
 {
   "initial_capital": 100000.0,
-  "total_assets": 96953.12,
+  "total_assets": 99834.12,
   "cash": 45595.12,
   "positions": [
     {
@@ -13,16 +13,16 @@
       "strategy_id": "S1",
       "strategy_tag": "S1 竞价首板 (竞价入选)",
       "buy_price": 9.43,
-      "current_price": 9.31,
+      "current_price": 9.34,
       "open_price": 9.1,
       "stop_loss": 8.92,
       "shares": 2500,
       "cost_amount": 23581.13,
       "fee": 6.13,
-      "unrealized_profit_pct": -1.27,
-      "unrealized_profit_amount": -306.13,
+      "unrealized_profit_pct": -0.95,
+      "unrealized_profit_amount": -231.13,
       "regime": "进攻",
-      "market_value": 23275.0,
+      "market_value": 23350.0,
       "highest_price": 10.78,
       "max_profit_pct": 9.65,
       "is_zt": false
@@ -37,18 +37,18 @@
       "strategy_id": "S1",
       "strategy_tag": "S1 竞价首板 (开盘确认)",
       "buy_price": 10.45,
-      "current_price": 12.21,
+      "current_price": 13.43,
       "open_price": 10.19,
       "stop_loss": 9.99,
       "shares": 2300,
       "cost_amount": 24041.25,
       "fee": 6.25,
-      "unrealized_profit_pct": 16.84,
-      "unrealized_profit_amount": 4041.75,
+      "unrealized_profit_pct": 28.52,
+      "unrealized_profit_amount": 6847.75,
       "regime": "进攻",
-      "market_value": 28083.0,
-      "highest_price": 12.21,
-      "max_profit_pct": 16.84,
+      "market_value": 30889.0,
+      "highest_price": 13.43,
+      "max_profit_pct": 28.52,
       "is_zt": true
     }
   ],
@@ -2922,13 +2922,24 @@
       "total_profit": -3046.88,
       "total_return_pct": -3.05,
       "position_count": 2
+    },
+    {
+      "date": "2026-12-25",
+      "total_assets": 99834.12,
+      "cash": 45595.12,
+      "position_market_value": 54239.0,
+      "daily_profit": 2881.0,
+      "daily_return_pct": 2.97,
+      "total_profit": -165.88,
+      "total_return_pct": -0.17,
+      "position_count": 2
     }
   ],
   "created_at": "2026-09-18 00:00:00",
-  "updated_at": "2026-12-24 22:58:51",
-  "position_market_value": 51358.0,
-  "daily_profit": -22.0,
-  "daily_return_pct": -0.02,
-  "total_profit": -3046.88,
-  "total_return_pct": -3.05
+  "updated_at": "2026-12-25 22:58:18",
+  "position_market_value": 54239.0,
+  "daily_profit": 2881.0,
+  "daily_return_pct": 2.97,
+  "total_profit": -165.88,
+  "total_return_pct": -0.17
 }
